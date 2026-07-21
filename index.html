@@ -122,7 +122,7 @@
   .brand{display:flex; align-items:center; gap:12px;}
   .brand img{height:42px; width:auto;}
   .brand-text{font-family:var(--f-display); font-size:16px; letter-spacing:2px; text-transform:uppercase; font-weight:600;}
-  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links{display:flex; align-items:center; gap:24px;}
   .nav-links a{
     font-family:var(--f-display); font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
     color:var(--ash); font-weight:500;
@@ -367,6 +367,32 @@
   .lightbox-close:hover{border-color:var(--gold); color:var(--gold);}
   .lightbox-close svg{width:16px; height:16px;}
 
+  /* ===== ARTISTAS ===== */
+  .artists{padding:130px 0; background:var(--void);}
+  .artists-head{text-align:center; margin-bottom:56px;}
+  .artists-head p{color:var(--ash); max-width:520px; margin:20px auto 0; font-size:15px;}
+  .artists-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;
+  }
+  .artist-card{
+    background:var(--charcoal); border:1px solid var(--line);
+    padding:38px 30px 30px;
+    text-align:center;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .artist-card:hover{border-color:var(--gold-dim); transform:translateY(-4px);}
+  .artist-avatar{
+    width:76px; height:76px; border-radius:50%; margin:0 auto 20px;
+    background:linear-gradient(135deg, var(--oxblood), var(--gold-dim));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--f-blackletter); font-size:34px; color:var(--bone);
+  }
+  .artist-name{font-family:var(--f-display); font-size:19px; letter-spacing:1px; text-transform:uppercase; font-weight:600; color:var(--bone); margin-bottom:6px;}
+  .artist-style{font-family:var(--f-script); font-size:20px; color:var(--gold); margin-bottom:14px; line-height:1;}
+  .artist-bio{font-size:13.5px; color:var(--ash); line-height:1.6; margin-bottom:26px; min-height:66px;}
+  .artist-actions{display:flex; flex-direction:column; gap:10px;}
+  .btn-sm{padding:11px 18px; font-size:11.5px; width:100%; justify-content:center;}
+
   /* ===== DEPOIMENTOS ===== */
   .depoimentos{
     padding:130px 0 110px;
@@ -427,6 +453,28 @@
     display:block; margin-top:10px; font-family:var(--f-script); font-size:22px; color:var(--gold); letter-spacing:0;
   }
 
+  /* ===== FAQ ===== */
+  .faq{padding:130px 0; background:var(--charcoal); border-top:1px solid var(--line);}
+  .faq-head{text-align:center; margin-bottom:56px;}
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-question{
+    width:100%; background:none; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:26px 4px; text-align:left;
+    font-family:var(--f-display); font-size:16px; letter-spacing:0.3px; color:var(--bone); font-weight:500;
+  }
+  .faq-question:hover{color:var(--gold);}
+  .faq-chevron{width:18px; height:18px; flex-shrink:0; color:var(--gold); transition:transform .3s ease;}
+  .faq-item.open .faq-chevron{transform:rotate(180deg);}
+  .faq-answer{
+    max-height:0; overflow:hidden;
+    transition:max-height .4s ease, padding .4s ease;
+    padding:0 4px;
+  }
+  .faq-answer p{color:var(--ash); font-size:14.5px; line-height:1.7; padding-bottom:0;}
+  .faq-item.open .faq-answer{padding-bottom:26px;}
+
   /* ===== CTA ORÇAMENTO ===== */
   .cta-band{
     position:relative;
@@ -441,7 +489,45 @@
   }
   .cta-band .eyebrow{font-size:36px;}
   .cta-band h2{margin-bottom:18px;}
-  .cta-band p{color:var(--ash); max-width:480px; margin:0 auto 36px; font-size:16px;}
+  .cta-band p{color:var(--ash); font-size:16px;}
+
+  .cta-band-inner{
+    display:grid; grid-template-columns:0.85fr 1fr; gap:60px; align-items:center;
+    text-align:left;
+  }
+  .cta-intro p{max-width:400px;}
+  .lead-form{
+    background:rgba(10,9,8,0.72);
+    border:1px solid rgba(176,141,79,0.25);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    padding:38px 34px;
+    display:flex; flex-direction:column; gap:20px;
+  }
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{
+    font-family:var(--f-display); font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold);
+  }
+  .field input, .field select{
+    background:rgba(239,230,216,0.04);
+    border:1px solid rgba(239,230,216,0.2);
+    color:var(--bone);
+    font-family:var(--f-body); font-size:15px;
+    padding:13px 14px;
+    border-radius:2px;
+    outline:none;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .field input::placeholder{color:var(--ash-dim);}
+  .field input:focus, .field select:focus{border-color:var(--gold); background:rgba(176,141,79,0.06);}
+  .field select{appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08d4f' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; background-size:16px;
+    padding-right:38px; cursor:pointer;
+  }
+  .field select option{background:var(--charcoal); color:var(--bone);}
+  .lead-submit{justify-content:center; margin-top:6px;}
+  .lead-form-note{color:var(--ash-dim); font-size:12px; text-align:center; margin-top:-6px;}
 
   /* ===== FOOTER ===== */
   footer{background:var(--void); border-top:1px solid var(--line); padding:80px 0 30px;}
@@ -507,6 +593,10 @@
     .arrow{margin:0 6px;}
     .review-card{width:300px;}
     .hero{background-size:auto, auto, cover; background-position:center, center, center 22%;}
+    .artists-grid{grid-template-columns:1fr; gap:20px;}
+    .cta-band-inner{grid-template-columns:1fr; gap:40px;}
+    .cta-intro{text-align:center;}
+    .cta-intro p{max-width:520px; margin:0 auto;}
   }
   @media(max-width:720px){
     .nav-cta .btn span, .nav-cta .btn{font-size:11px; padding:10px 14px;}
@@ -550,6 +640,13 @@
     .footer-bottom{flex-direction:column; gap:8px;}
     .review-card{width:82vw;}
     .instagram-band a{flex-direction:column; gap:8px;}
+    .artists{padding:80px 0;}
+    .artist-card{padding:30px 22px 24px;}
+    .faq{padding:80px 0;}
+    .faq-head{text-align:left;}
+    .faq-question{font-size:14.5px; gap:12px; padding:22px 0;}
+    .lead-form{padding:28px 20px;}
+    .cta-band-inner{gap:30px;}
   }
   @media(max-width:420px){
     .grid{grid-template-columns:1fr;}
@@ -573,11 +670,12 @@
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#estilos">Estilos</a></li>
       <li><a href="#portfolio">Portfólio</a></li>
-      <li><a href="#depoimentos">Depoimentos</a></li>
-      <li><a href="#contato">Contato</a></li>
+      <li><a href="#artistas">Artistas</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="#orcamento">Orçamento</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5511913357485?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem.">
+      <a class="btn btn-primary" href="#orcamento">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.83 14.15c-.24.68-1.4 1.33-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
         Fazer Orçamento
       </a>
@@ -609,7 +707,7 @@
     </div>
     <p class="hero-tagline">Blackwork · Lettering · Realismo P&amp;B</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5511913357485?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem.">
+      <a class="btn btn-primary" href="#orcamento">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.83 14.15c-.24.68-1.4 1.33-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
         Fazer Orçamento
       </a>
@@ -757,6 +855,50 @@
   </div>
 </div>
 
+<!-- ===== ARTISTAS ===== -->
+<section class="artists" id="artistas">
+  <div class="wrap">
+    <div class="artists-head reveal">
+      <span class="eyebrow">Nosso time</span>
+      <h2>Artistas Residentes</h2>
+      <hr class="divider center">
+      <p>Tatuadores residentes da Cartel — cada um com um traço, uma bagagem e um jeito próprio de transformar ideia em pele.</p>
+    </div>
+    <div class="artists-grid reveal">
+      <div class="artist-card">
+        <div class="artist-avatar">B</div>
+        <div class="artist-name">Brhenda</div>
+        <div class="artist-style">Realismo &amp; Fechamentos</div>
+        <p class="artist-bio">Traço firme e acabamento impecável, com foco em fechamentos de braço e costas em preto e cinza.</p>
+        <div class="artist-actions">
+          <a class="btn btn-ghost btn-sm" href="https://instagram.com/carteltattoos" target="_blank" rel="noopener">Ver Trabalhos no Insta</a>
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511913357485?text=Ol%C3%A1%2C%20quero%20orçar%20uma%20tatuagem%20com%20a%20Brhenda.">Orçar com a Artista</a>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-avatar">D</div>
+        <div class="artist-name">Danee Suave</div>
+        <div class="artist-style">Lettering &amp; Blackwork</div>
+        <p class="artist-bio">Especialista em script chicano e composições densas em blackwork, sempre com muito cuidado no detalhe.</p>
+        <div class="artist-actions">
+          <a class="btn btn-ghost btn-sm" href="https://instagram.com/carteltattoos" target="_blank" rel="noopener">Ver Trabalhos no Insta</a>
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511913357485?text=Ol%C3%A1%2C%20quero%20orçar%20uma%20tatuagem%20com%20a%20Danee%20Suave.">Orçar com a Artista</a>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-avatar">C</div>
+        <div class="artist-name">Convidado(a)</div>
+        <div class="artist-style">Fine Line &amp; Custom Tattoos</div>
+        <p class="artist-bio">Vaga aberta na equipe para projetos autorais e traço fino — fale com a gente pra saber a agenda.</p>
+        <div class="artist-actions">
+          <a class="btn btn-ghost btn-sm" href="https://instagram.com/carteltattoos" target="_blank" rel="noopener">Ver Trabalhos no Insta</a>
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511913357485?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20equipe%20de%20artistas.">Orçar com este Artista</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== DEPOIMENTOS ===== -->
 <section class="depoimentos" id="depoimentos">
   <div class="wrap depoimentos-head reveal">
@@ -779,16 +921,106 @@
   <span class="handle">@carteltattoos</span>
 </section>
 
-<!-- ===== CTA ORÇAMENTO ===== -->
-<section class="cta-band" id="orcamento">
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
   <div class="wrap">
-    <span class="eyebrow reveal">Vamos marcar sua sessão?</span>
-    <h2 class="reveal">Faça um Orçamento</h2>
-    <p class="reveal">Conte sua ideia — estilo, tamanho e referências — e a gente te responde no WhatsApp com os próximos passos.</p>
-    <a class="btn btn-primary reveal" target="_blank" rel="noopener" href="https://wa.me/5511913357485?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem.">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.83 14.15c-.24.68-1.4 1.33-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
-      Fazer Orçamento
-    </a>
+    <div class="faq-head reveal">
+      <span class="eyebrow">Antes de agendar</span>
+      <h2>Dúvidas Frequentes</h2>
+      <hr class="divider center">
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Como funciona o sinal para agendar a sessão?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Para reservar seu horário, pedimos um sinal que é descontado do valor total da tatuagem no dia da sessão. Ele garante o seu lugar na agenda e o tempo reservado para o seu projeto.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Quais são as formas de pagamento aceitas?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Aceitamos Pix, dinheiro e cartão de débito ou crédito. Para peças grandes e fechamentos, também parcelamos o valor entre as sessões — combine tudo direto com o tatuador no orçamento.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Menor de idade pode se tatuar no estúdio?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Sim, desde que acompanhado(a) por um responsável legal no dia da sessão, com documento oficial com foto e autorização por escrito, conforme a legislação vigente.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Como devo me preparar para o dia da sessão?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Durma bem, esteja alimentado(a) e hidratado(a), evite álcool nas 24h anteriores e use uma roupa confortável que dê acesso fácil ao local da tatuagem. Se possível, venha com a região limpa e sem cremes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ORÇAMENTO / FORMULÁRIO INTELIGENTE ===== -->
+<section class="cta-band" id="orcamento">
+  <div class="wrap cta-band-inner">
+    <div class="cta-intro reveal">
+      <span class="eyebrow">Vamos marcar sua sessão?</span>
+      <h2>Orçamento Inteligente</h2>
+      <p>Preencha os dados da sua ideia — a gente monta a mensagem pra você e te leva direto pro nosso WhatsApp, já com tudo que o tatuador precisa saber.</p>
+    </div>
+
+    <form class="lead-form reveal" id="leadForm">
+      <div class="field">
+        <label for="leadNome">Nome</label>
+        <input type="text" id="leadNome" name="nome" placeholder="Seu nome completo" required>
+      </div>
+
+      <div class="field">
+        <label for="leadEstilo">Estilo de tatuagem</label>
+        <select id="leadEstilo" name="estilo" required>
+          <option value="" disabled selected>Selecione o estilo</option>
+          <option value="Lettering">Lettering</option>
+          <option value="Blackwork">Blackwork</option>
+          <option value="Realismo">Realismo</option>
+          <option value="Fine Line">Fine Line</option>
+          <option value="Fechamento">Fechamento</option>
+          <option value="Cobertura / Cover-up">Cobertura / Cover-up</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="leadLocal">Local do corpo</label>
+        <input type="text" id="leadLocal" name="local" placeholder="Ex: Antebraço, Costas, Coxa" required>
+      </div>
+
+      <div class="field">
+        <label for="leadTamanho">Tamanho estimado</label>
+        <select id="leadTamanho" name="tamanho" required>
+          <option value="" disabled selected>Selecione o tamanho</option>
+          <option value="Pequena (até 10cm)">Pequena — até 10cm</option>
+          <option value="Média (10-20cm)">Média — 10 a 20cm</option>
+          <option value="Grande (+20cm)">Grande — mais de 20cm</option>
+          <option value="Fechamento Completo">Fechamento Completo</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary lead-submit">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.83 14.15c-.24.68-1.4 1.33-1.94 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+        Solicitar Orçamento via WhatsApp
+      </button>
+      <p class="lead-form-note">Ao enviar, abriremos o WhatsApp do estúdio com sua mensagem já pronta.</p>
+    </form>
   </div>
 </section>
 
@@ -959,6 +1191,58 @@ const setA = [...reviews, ...reviews].map(reviewCard).join('');
 const setB = [...reviews.slice().reverse(), ...reviews.slice().reverse()].map(reviewCard).join('');
 rowA.innerHTML = setA;
 rowB.innerHTML = setB;
+
+// ===== FAQ accordion =====
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const question = item.querySelector('.faq-question');
+  const answer = item.querySelector('.faq-answer');
+  question.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(openItem=>{
+      if(openItem !== item){
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-question').setAttribute('aria-expanded','false');
+        openItem.querySelector('.faq-answer').style.maxHeight = null;
+      }
+    });
+    if(isOpen){
+      item.classList.remove('open');
+      question.setAttribute('aria-expanded','false');
+      answer.style.maxHeight = null;
+    } else {
+      item.classList.add('open');
+      question.setAttribute('aria-expanded','true');
+      answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+    }
+  });
+});
+
+// ===== Lead form -> WhatsApp =====
+const leadForm = document.getElementById('leadForm');
+if(leadForm){
+  leadForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const nome = document.getElementById('leadNome').value.trim();
+    const estilo = document.getElementById('leadEstilo').value;
+    const local = document.getElementById('leadLocal').value.trim();
+    const tamanho = document.getElementById('leadTamanho').value;
+
+    if(!nome || !estilo || !local || !tamanho){
+      leadForm.reportValidity();
+      return;
+    }
+
+    const mensagem =
+      `Olá! Meu nome é ${nome}.\n` +
+      `Tenho interesse em uma tatuagem de estilo: ${estilo}\n` +
+      `Local do corpo: ${local}\n` +
+      `Tamanho estimado: ${tamanho}\n` +
+      `Gostaria de solicitar um orçamento.`;
+
+    const url = `https://wa.me/5511913357485?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank');
+  });
+}
 </script>
 
 </body>
